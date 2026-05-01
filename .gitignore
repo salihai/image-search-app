@@ -1,0 +1,27 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Mac / Windows
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Images folder (Eğer görsellerin repoya yüklenmesini istemiyorsanız)
+# images/*
+# !images/.gitkeep
+
+# Data/Log
+data/
+*.log

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Görsel Arama</title>
+    <meta name="description" content="AI destekli ürün görsel arama sistemi. Bir ürün fotoğrafı yükleyerek veritabanındaki eşleşen ve benzer ürünleri bulun.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                        <path d="M11 8v6M8 11h6"/>
+                    </svg>
+                    <h1>Ürün Görsel Arama</h1>
+                </div>
+                <div class="stats-badge" id="statsBadge">
+                    <span class="stats-dot"></span>
+                    <span id="statsText">Yükleniyor...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-content" id="uploadContent">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                            <path d="M12 12v9"/>
+                            <path d="m16 16-4-4-4 4"/>
+                        </svg>
+                        <h2>Ürün Fotoğrafını Yükleyin</h2>
+                        <p>Sürükle bırak veya tıklayarak seçin</p>
+                        <span class="upload-formats">JPG, PNG, WebP</span>
+                    </div>
+                    <div class="upload-preview" id="uploadPreview" style="display: none;">
+                        <img id="previewImage" alt="Yüklenen görsel">
+                        <button class="clear-btn" id="clearBtn" title="Temizle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+                <button class="search-btn" id="searchBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <span>Ara</span>
+                </button>
+            </section>
+
+            <!-- Loading -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Görsel analiz ediliyor...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Query Time -->
+                <div class="query-info" id="queryInfo"></div>
+
+                <!-- Exact Matches -->
+                <div class="result-group" id="exactGroup" style="display: none;">
+                    <div class="result-group-header">
+                        <div class="result-group-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <h3>Tam Eşleşme</h3>
+                        </div>
+                        <span class="result-count" id="exactCount"></span>
+                    </div>
+                    <div class="result-grid" id="exactGrid"></div>
+                </div>
+
+                <!-- Similar Products -->
+                <div class="result-group" id="similarGroup" style="display: none;">
+                    <div class="result-group-header">
+                        <div class="result-group-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 12h8M12 8v8"/>
+                            </svg>
+                            <h3>Benzer Ürünler</h3>
+                        </div>
+                        <span class="result-count" id="similarCount"></span>
+                    </div>
+                    <div class="result-grid" id="similarGrid"></div>
+                </div>
+
+                <!-- No Results -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                        <path d="M8 11h6"/>
+                    </svg>
+                    <h3>Sonuç Bulunamadı</h3>
+                    <p>Yüklediğiniz görsele benzer bir ürün bulunamadı. Farklı bir açıdan çekilmiş fotoğraf deneyebilirsiniz.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
